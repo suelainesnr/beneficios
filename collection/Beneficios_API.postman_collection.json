@@ -1,0 +1,191 @@
+{
+	"info": {
+		"name": "Beneficios API",
+		"description": "Collection for testing Beneficios API endpoints",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Create Beneficio",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"if (pm.response.code === 201) {",
+							"    var jsonData = pm.response.json();",
+							"    pm.environment.set(\"beneficio_id\", jsonData.id);",
+							"    pm.test(\"Beneficio created successfully\", function() {",
+							"        pm.expect(pm.response.code).to.equal(201);",
+							"    });",
+							"}"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"descricao\": \"VALE_ALIMENTACAO\",\n  \"funcionarioId\": 1,\n  \"porcentagemEmpresa\": \"50.00\",\n  \"porcentagemFuncionario\": \"50.00\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v1/beneficios",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"beneficios"
+					]
+				},
+				"description": "Create a new benefit for an employee"
+			},
+			"response": []
+		},
+		{
+			"name": "Get Beneficio by ID",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/v1/beneficios/{{beneficio_id}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"beneficios",
+						"{{beneficio_id}}"
+					]
+				},
+				"description": "Get a specific benefit by ID"
+			},
+			"response": []
+		},
+		{
+			"name": "List Beneficios by Funcionario",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/v1/beneficios/funcionario/1?ativo=true",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"beneficios",
+						"funcionario",
+						"1"
+					],
+					"query": [
+						{
+							"key": "ativo",
+							"value": "true"
+						}
+					]
+				},
+				"description": "List all benefits for a specific employee"
+			},
+			"response": []
+		},
+		{
+			"name": "Update Beneficio",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"porcentagemEmpresa\": \"60.00\",\n  \"porcentagemFuncionario\": \"40.00\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/v1/beneficios/{{beneficio_id}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"beneficios",
+						"{{beneficio_id}}"
+					]
+				},
+				"description": "Update an existing benefit"
+			},
+			"response": []
+		},
+		{
+			"name": "Deactivate Beneficio",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/v1/beneficios/{{beneficio_id}}/desativar",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"beneficios",
+						"{{beneficio_id}}",
+						"desativar"
+					]
+				},
+				"description": "Deactivate a benefit"
+			},
+			"response": []
+		},
+		{
+			"name": "Activate Beneficio",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/v1/beneficios/{{beneficio_id}}/ativar",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"beneficios",
+						"{{beneficio_id}}",
+						"ativar"
+					]
+				},
+				"description": "Activate a benefit"
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		},
+		{
+			"key": "beneficio_id",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
+
